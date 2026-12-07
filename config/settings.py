@@ -12,16 +12,55 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Load environment variables
 load_dotenv(BASE_DIR / ".env")
 
-# Security settings
-SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "django-insecure-dev-key")
-DEBUG = True
-ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
-# Gemini configuration
+# =====================================================
+# SECURITY SETTINGS
+# =====================================================
+
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+
+if not SECRET_KEY:
+    raise ValueError("DJANGO_SECRET_KEY is missing.")
+
+DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() == "true"
+
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+]
+
+# Render automatically provides this environment variable.
+render_hostname = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+
+if render_hostname:
+    ALLOWED_HOSTS.append(render_hostname)
+
+# Additional allowed hosts, separated by commas.
+extra_hosts = os.getenv("ALLOWED_HOSTS", "")
+
+if extra_hosts:
+    ALLOWED_HOSTS.extend(
+        host.strip()
+        for host in extra_hosts.split(",")
+        if host.strip()
+    )
+
+
+# =====================================================
+# GEMINI API CONFIGURATION
+# =====================================================
+
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GEMINI_MODEL = os.getenv(
+    "GEMINI_MODEL",
+    "gemini-3.5-flash-lite"
+)
 
-# Installed applications
+
+# =====================================================
+# INSTALLED APPLICATIONS
+# =====================================================
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -29,13 +68,19 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+
     "accounts",
     "stories",
 ]
 
-# Middleware
+
+# =====================================================
+# MIDDLEWARE
+# =====================================================
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -44,10 +89,18 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-# URL configuration
+
+# =====================================================
+# URL CONFIGURATION
+# =====================================================
+
 ROOT_URLCONF = "config.urls"
 
-# Templates
+
+# =====================================================
+# TEMPLATES
+# =====================================================
+
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
@@ -63,10 +116,18 @@ TEMPLATES = [
     },
 ]
 
+
+# =====================================================
 # WSGI
+# =====================================================
+
 WSGI_APPLICATION = "config.wsgi.application"
 
-# Database
+
+# =====================================================
+# DATABASE
+# =====================================================
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
@@ -74,7 +135,11 @@ DATABASES = {
     }
 }
 
-# Password validation
+
+# =====================================================
+# PASSWORD VALIDATION
+# =====================================================
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
@@ -90,22 +155,75 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-# Internationalization
+
+# =====================================================
+# INTERNATIONALIZATION
+# =====================================================
+
 LANGUAGE_CODE = "en-us"
+
 TIME_ZONE = "America/New_York"
+
 USE_I18N = True
+
 USE_TZ = True
 
-# Static files
-STATIC_URL = "static/"
+
+# =====================================================
+# STATIC FILES
+# =====================================================
+
+STATIC_URL = "/static/"
+
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
 
-# Default primary key
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
+
+
+# =====================================================
+# DEFAULT PRIMARY KEY
+# =====================================================
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# Authentication redirects
+
+# =====================================================
+# AUTHENTICATION REDIRECTS
+# =====================================================
+
 LOGIN_URL = "login"
+
 LOGIN_REDIRECT_URL = "home"
+
 LOGOUT_REDIRECT_URL = "home"
+
+
+# =====================================================
+# PRODUCTION SECURITY
+# =====================================================
+
+if not DEBUG:
+
+    # Redirect HTTP requests to HTTPS.
+    SECURE_SSL_REDIRECT = True
+
+    # Secure session and CSRF cookies.
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
+    # Tell Django that Render handles HTTPS.
+    SECURE_PROXY_SSL_HEADER = (
+        "HTTP_X_FORWARDED_PROTO",
+        "https"
+    )
