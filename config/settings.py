@@ -5,6 +5,7 @@ Django settings for config project.
 
 from pathlib import Path
 import os
+import dj_database_url
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -29,13 +30,11 @@ ALLOWED_HOSTS = [
     "localhost",
 ]
 
-# Render automatically provides this environment variable.
 render_hostname = os.getenv("RENDER_EXTERNAL_HOSTNAME")
 
 if render_hostname:
     ALLOWED_HOSTS.append(render_hostname)
 
-# Additional allowed hosts, separated by commas.
 extra_hosts = os.getenv("ALLOWED_HOSTS", "")
 
 if extra_hosts:
@@ -51,6 +50,7 @@ if extra_hosts:
 # =====================================================
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
 GEMINI_MODEL = os.getenv(
     "GEMINI_MODEL",
     "gemini-3.5-flash-lite"
@@ -125,15 +125,28 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 
 # =====================================================
-# DATABASE
+# DATABASE CONFIGURATION
 # =====================================================
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+if DATABASE_URL:
+    # Use Neon PostgreSQL when DATABASE_URL exists.
+    DATABASES = {
+        "default": dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=600,
+            conn_health_checks=True,
+        )
     }
-}
+else:
+    # Keep SQLite available for local development.
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 
 # =====================================================
@@ -215,14 +228,12 @@ LOGOUT_REDIRECT_URL = "home"
 
 if not DEBUG:
 
-    # Redirect HTTP requests to HTTPS.
     SECURE_SSL_REDIRECT = True
 
-    # Secure session and CSRF cookies.
     SESSION_COOKIE_SECURE = True
+
     CSRF_COOKIE_SECURE = True
 
-    # Tell Django that Render handles HTTPS.
     SECURE_PROXY_SSL_HEADER = (
         "HTTP_X_FORWARDED_PROTO",
         "https"
