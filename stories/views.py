@@ -113,16 +113,19 @@ def create_story(request):
                 "Your story and opening scene have been generated!"
             )
 
+            # Successful creation sends the user to My Stories.
+            return redirect("/stories/")
+
         except Exception as e:
             print("GEMINI ERROR:", str(e))
 
             messages.warning(
                 request,
                 "Your story was saved, but the AI could not generate "
-                "its opening scene. Please check the server terminal."
+                "its opening scene. Please try again."
             )
 
-        return redirect("story_list")
+            return redirect("create_story")
 
     return render(request, "stories/create_story.html")
 
