@@ -5,44 +5,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Create Account | Chapter Zero</title>
+
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
+
 <body>
+
     <main class="auth-container">
+
         <a href="/" class="logo">CHAPTER ZERO<span>.</span></a>
 
         <div class="auth-card">
-            <p class="eyebrow">BEGIN YOUR JOURNEY</p>
-            <h1>Create your account.</h1>
-            <p class="auth-description">Your next story is waiting.</p>
 
-            {% for message in messages %}
-                <p class="error-message">{{ message }}</p>
-            {% endfor %}
+            <p class="eyebrow">BEGIN YOUR JOURNEY</p>
+
+            <h1>Create your account.</h1>
+
+            <p class="auth-description">
+                Your next story is waiting.
+            </p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    {% if "error" in message.tags %}
+                        <p class="error-message">{{ message }}</p>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
 
             <form method="POST">
                 {% csrf_token %}
 
-                <label>Username</label>
-                <input type="text" name="username" required>
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    minlength="3"
+                    maxlength="150"
+                    placeholder="Choose a username"
+                    required
+                >
 
-                <label>Email</label>
-                <input type="email" name="email" required>
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
 
-                <label>Password</label>
-                <input type="password" name="password" minlength="8" required>
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    minlength="8"
+                    placeholder="Create a password"
+                    required
+                >
 
                 <button type="submit" class="primary-button">
                     Create Account
                 </button>
+
             </form>
 
             <p class="auth-footer">
                 Already have an account?
                 <a href="{% url 'login' %}">Sign in</a>
             </p>
+
         </div>
+
     </main>
+
 </body>
 </html>

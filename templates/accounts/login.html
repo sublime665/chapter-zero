@@ -5,36 +5,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Sign In — Chapter Zero</title>
+
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
     <style>
-        body { background: #111; color: #F1EBDD; font-family: 'DM Sans', sans-serif; }
-        .login-page { max-width: 460px; margin: 100px auto; padding: 35px; background: #191919; border: 1px solid #333; }
-        .login-page h1 { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 400; }
-        .login-page p { color: #BDB4A4; line-height: 1.6; }
-        .login-page label { display: block; margin: 20px 0 8px; }
-        .login-page input { width: 100%; box-sizing: border-box; padding: 14px; background: #111; border: 1px solid #444; color: white; }
-        .login-page button { width: 100%; margin-top: 25px; padding: 15px; background: #F1EBDD; color: #111; border: none; cursor: pointer; font-weight: 700; }
-        .login-page a { color: #F1EBDD; }
-        .error { color: #e99b9b; margin-top: 15px; }
+        body {
+            background: #111;
+            color: #F1EBDD;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .login-page {
+            max-width: 460px;
+            margin: 100px auto;
+            padding: 35px;
+            background: #191919;
+            border: 1px solid #333;
+        }
+
+        .login-page h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 400;
+        }
+
+        .login-page p {
+            color: #BDB4A4;
+            line-height: 1.6;
+        }
+
+        .login-page label {
+            display: block;
+            margin: 20px 0 8px;
+        }
+
+        .login-page input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            background: #111;
+            border: 1px solid #444;
+            color: white;
+        }
+
+        .login-page button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: #F1EBDD;
+            color: #111;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .login-page a {
+            color: #F1EBDD;
+        }
+
+        .error {
+            color: #e99b9b !important;
+            margin-top: 15px;
+        }
     </style>
 </head>
+
 <body>
 
 <header class="navbar">
     <a href="/" class="logo">CHAPTER ZERO<span>.</span></a>
-    <nav><a href="/">Home</a></nav>
+    <nav>
+        <a href="/">Home</a>
+    </nav>
 </header>
 
 <main class="login-page">
+
     <p class="eyebrow">WELCOME BACK</p>
+
     <h1>Return to your story.</h1>
+
     <p>Sign in to continue your adventures.</p>
 
     {% if messages %}
         {% for message in messages %}
-            <p class="error">{{ message }}</p>
+            {% if "error" in message.tags %}
+                <p class="error">{{ message }}</p>
+            {% endif %}
         {% endfor %}
     {% endif %}
 
@@ -42,15 +102,29 @@
         {% csrf_token %}
 
         <label for="username">Username</label>
-        <input type="text" id="username" name="username" required>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            required
+        >
 
         <label for="password">Password</label>
-        <input type="password" id="password" name="password" required>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            required
+        >
 
         <button type="submit">Sign In</button>
     </form>
 
-    <p>Don't have an account? <a href="{% url 'register' %}">Create one</a></p>
+    <p>
+        Don't have an account?
+        <a href="{% url 'register' %}">Create one</a>
+    </p>
+
 </main>
 
 </body>
