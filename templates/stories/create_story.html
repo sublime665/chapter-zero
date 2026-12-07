@@ -1,0 +1,165 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create a Story — Chapter Zero</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">CHAPTER ZERO<span>.</span></a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/stories/">My Stories</a>
+        <a href="/accounts/logout/">Sign out</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="creation-header">
+        <p class="eyebrow">A NEW ADVENTURE</p>
+        <h1>Before the story<br><em>begins.</em></h1>
+        <p class="hero-description">
+            Every great story needs a world, a character, and a beginning.
+            Tell us a little about yours.
+        </p>
+    </section>
+
+    <section class="creation-card">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-section">
+                <p class="eyebrow">01 — THE STORY</p>
+                <h2>Choose your world.</h2>
+
+                <label for="title">Story title</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="Give your adventure a name"
+                    maxlength="200"
+                    required
+                >
+
+                <label for="genre">Genre</label>
+                <select id="genre" name="genre" required>
+                    <option value="">Select a genre</option>
+                    <option value="fantasy">Fantasy</option>
+                    <option value="horror">Horror</option>
+                    <option value="romance">Romance</option>
+                    <option value="slice_of_life">Slice of Life</option>
+                    <option value="mystery">Mystery</option>
+                    <option value="post_apocalyptic">Post-Apocalyptic</option>
+                    <option value="drama">Drama</option>
+                </select>
+
+                <label for="tone">Story atmosphere</label>
+                <select id="tone" name="tone" required>
+                    <option value="">Choose an atmosphere</option>
+                    <option value="Dark and unsettling">Dark and unsettling</option>
+                    <option value="Mysterious and suspenseful">Mysterious and suspenseful</option>
+                    <option value="Hopeful and inspiring">Hopeful and inspiring</option>
+                    <option value="Emotional and personal">Emotional and personal</option>
+                    <option value="Epic and adventurous">Epic and adventurous</option>
+                    <option value="Surreal and strange">Surreal and strange</option>
+                </select>
+
+                <label for="premise">Your story idea (optional)</label>
+                <textarea
+                    id="premise"
+                    name="premise"
+                    rows="4"
+                    placeholder="Is there anything specific you'd like your story to be about?"
+                ></textarea>
+            </div>
+
+            <div class="form-divider"></div>
+
+            <div class="form-section">
+                <p class="eyebrow">02 — THE PROTAGONIST</p>
+                <h2>Who are you?</h2>
+
+                <label for="character_name">Character name</label>
+                <input
+                    type="text"
+                    id="character_name"
+                    name="character_name"
+                    placeholder="Your character's name"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="character_age">Character age</label>
+                <input
+                    type="number"
+                    id="character_age"
+                    name="character_age"
+                    placeholder="Age"
+                    min="1"
+                    max="120"
+                    required
+                >
+
+                <label for="character_gender">Gender</label>
+                <select
+                    id="character_gender"
+                    name="character_gender"
+                    required
+                >
+                    <option value="">Select a gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="non_binary">Non-binary</option>
+                    <option value="other">Other</option>
+                    <option value="prefer_not_to_say">Prefer not to say</option>
+                </select>
+
+                <label for="character_personality">Personality</label>
+                <textarea
+                    id="character_personality"
+                    name="character_personality"
+                    rows="3"
+                    placeholder="Are they brave, cautious, sarcastic, curious?"
+                    required
+                ></textarea>
+
+                <label for="character_background">Background</label>
+                <textarea
+                    id="character_background"
+                    name="character_background"
+                    rows="4"
+                    placeholder="Where did they come from? What happened before the story begins?"
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit" class="primary-button form-submit">
+                Create Story <span>→</span>
+            </button>
+
+        </form>
+
+    </section>
+
+    <footer>
+        <span>CHAPTER ZERO</span>
+        <span>Every choice writes a different ending.</span>
+    </footer>
+
+</main>
+
+</body>
+</html>

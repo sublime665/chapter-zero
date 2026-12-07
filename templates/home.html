@@ -1,0 +1,101 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chapter Zero — Every Story Begins Somewhere</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            CHAPTER ZERO<span>.</span>
+        </a>
+
+        <nav>
+            <a href="/" class="active">Home</a>
+            <a href="/stories/">My Stories</a>
+
+            {% if user.is_authenticated %}
+                <a href="/accounts/logout/">Sign out</a>
+            {% else %}
+                <a href="{% url 'login' %}">Sign in</a>
+            {% endif %}
+        </nav>
+
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <p class="eyebrow">AN INTERACTIVE FICTION EXPERIENCE</p>
+
+            <h1>
+                Every story<br>
+                begins <em>somewhere.</em>
+            </h1>
+
+            <p class="hero-description">
+                Create a character. Enter a world. Make your choices.
+                Discover where your story takes you.
+            </p>
+
+            <a href="/stories/create/" class="primary-button">
+                <span>+</span> Create a new story
+            </a>
+
+        </section>
+
+        <section class="library-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">YOUR COLLECTION</p>
+                    <h2>Continue reading</h2>
+                </div>
+
+                <a href="/stories/" class="view-all">
+                    View all stories →
+                </a>
+
+            </div>
+
+            <div class="empty-library">
+
+                <div class="empty-icon">✦</div>
+
+                <h3>Your next adventure awaits.</h3>
+
+                <p>
+                    You haven't started a story yet.
+                    Your library will grow with every adventure.
+                </p>
+
+                <a href="/stories/create/" class="text-link">
+                    Begin your first story →
+                </a>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <span>CHAPTER ZERO</span>
+            <span>Every choice writes a different ending.</span>
+        </footer>
+
+    </main>
+
+</body>
+</html>

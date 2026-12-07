@@ -1,0 +1,609 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ story.title }} — Chapter Zero</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #111;
+            color: #F1EBDD;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .story-page {
+            max-width: 760px;
+            margin: 80px auto;
+            padding: 25px;
+        }
+
+        .story-page h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 400;
+        }
+
+        .story-info {
+            background: #191919;
+            border: 1px solid #333;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .story-info p {
+            line-height: 1.8;
+            color: #BDB4A4;
+        }
+
+        .back-link {
+            color: #F1EBDD;
+        }
+
+        .scene-container {
+            margin-top: 50px;
+        }
+
+        .scene-container h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 400;
+        }
+
+        .scene {
+            background: #191919;
+            border: 1px solid #333;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .scene-number {
+            color: #BDB4A4;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 12px;
+        }
+
+        .scene-narrative {
+            color: #F1EBDD;
+            font-size: 16px;
+            line-height: 2;
+            white-space: normal;
+        }
+
+        .choices-heading {
+            margin-top: 35px;
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 400;
+        }
+
+        .choice-form {
+            margin-top: 12px;
+        }
+
+        .choice {
+            width: 100%;
+            background: #222;
+            border: 1px solid #444;
+            padding: 18px;
+            color: #F1EBDD;
+            line-height: 1.6;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .choice:hover {
+            background: #303030;
+            border-color: #BDB4A4;
+        }
+
+        .choice:disabled {
+            opacity: 0.5;
+            cursor: wait;
+        }
+
+        .choice-number {
+            color: #BDB4A4;
+            margin-right: 10px;
+        }
+
+        .selected-choice {
+            margin-top: 30px;
+            padding: 18px;
+            border-left: 2px solid #BDB4A4;
+            background: #222;
+            color: #BDB4A4;
+            line-height: 1.7;
+        }
+
+        .no-scene {
+            background: #191919;
+            border: 1px solid #333;
+            padding: 25px;
+            margin-top: 30px;
+            color: #BDB4A4;
+        }
+
+        .story-actions {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .delete-button {
+            background: #8B3030;
+            color: #F1EBDD;
+            border: 1px solid #A94444;
+            padding: 12px 22px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .delete-button:hover {
+            background: #A94444;
+        }
+
+        .story-status {
+            color: #BDB4A4;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        .story-completion {
+            margin-top: 40px;
+            padding: 25px;
+            background: #191919;
+            border: 1px solid #444;
+            text-align: center;
+        }
+
+        .story-completion p {
+            color: #BDB4A4;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .conclude-button,
+        .continue-button {
+            background: transparent;
+            color: #F1EBDD;
+            border: 1px solid #8B765E;
+            padding: 13px 26px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .conclude-button:hover,
+        .continue-button:hover {
+            background: #38332D;
+        }
+
+        .completed-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: #F1EBDD;
+        }
+
+        .choice-loading {
+            color: #BDB4A4;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .choice-error {
+            color: #E58B8B;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">CHAPTER ZERO<span>.</span></a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/stories/">My Stories</a>
+        <a href="/accounts/logout/">Sign out</a>
+    </nav>
+</header>
+
+<main class="story-page">
+
+    <p class="eyebrow">YOUR ADVENTURE</p>
+    <h1>{{ story.title }}</h1>
+
+    <div class="story-info">
+        <p><strong>Genre:</strong> {{ story.get_genre_display }}</p>
+        <p><strong>Atmosphere:</strong> {{ story.tone }}</p>
+        <p><strong>Protagonist:</strong> {{ story.character_name }}</p>
+        <p><strong>Age:</strong> {{ story.character_age }}</p>
+        <p><strong>Gender:</strong> {{ story.get_character_gender_display }}</p>
+
+        <h2>Personality</h2>
+        <p>{{ story.character_personality }}</p>
+
+        <h2>Background</h2>
+        <p>{{ story.character_background }}</p>
+
+        {% if story.premise %}
+            <h2>Story idea</h2>
+            <p>{{ story.premise }}</p>
+        {% endif %}
+    </div>
+
+    <!-- AI GENERATED STORY SCENES -->
+
+    <section
+        class="scene-container"
+        id="scene-container"
+        data-character-name="{{ story.character_name|escape }}"
+        data-choice-url-template="{% url 'make_choice' story.id 999999 %}"
+    >
+
+        {% for scene in scenes %}
+
+            <p class="scene-number">
+                SCENE {{ scene.scene_number }}
+            </p>
+
+            <div class="scene">
+
+                <div class="scene-narrative">
+                    {{ scene.narrative|linebreaks }}
+                </div>
+
+                {% if scene.selected_choice %}
+
+                    <div class="selected-choice">
+                        <strong>{{ story.character_name }}'s decision:</strong>
+                        <p>{{ scene.selected_choice }}</p>
+                    </div>
+
+                {% elif forloop.last and story.status == "in_progress" %}
+
+                    <h2 class="choices-heading">
+                        What will {{ story.character_name }} do?
+                    </h2>
+
+                    {% for choice in scene.choices %}
+
+                        <form
+                            method="POST"
+                            action="{% url 'make_choice' story.id scene.id %}"
+                            class="choice-form"
+                        >
+                            {% csrf_token %}
+
+                            <input
+                                type="hidden"
+                                name="choice"
+                                value="{{ choice }}"
+                            >
+
+                            <button type="submit" class="choice">
+                                <span class="choice-number">
+                                    {{ forloop.counter }}.
+                                </span>
+                                {{ choice }}
+                            </button>
+                        </form>
+
+                    {% empty %}
+                        <p>No choices were generated for this scene.</p>
+                    {% endfor %}
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <div class="no-scene">
+                <p>Your opening scene hasn't been generated yet.</p>
+                <p>Please check the server terminal for any Gemini errors.</p>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+    <p class="story-status" id="story-status">
+        Chapter {{ story.current_scene }} · {{ story.get_status_display }}
+    </p>
+
+    <!-- STORY COMPLETION -->
+
+    <div class="story-completion">
+
+        {% if story.status == "in_progress" %}
+
+            <p>
+                Ready to bring this chapter of
+                {{ story.character_name }}'s journey to a close?
+            </p>
+
+            <form
+                method="POST"
+                action="{% url 'conclude_story' story.id %}"
+                onsubmit="return confirm('Are you sure you want to conclude this story?');"
+            >
+                {% csrf_token %}
+
+                <button type="submit" class="conclude-button">
+                    Conclude Story
+                </button>
+            </form>
+
+        {% elif story.status == "completed" %}
+
+            <h2 class="completed-label">Story Concluded</h2>
+
+            <p>
+                This story has reached its conclusion.
+                You can reopen it whenever you wish.
+            </p>
+
+            <form
+                method="POST"
+                action="{% url 'continue_story' story.id %}"
+            >
+                {% csrf_token %}
+
+                <button type="submit" class="continue-button">
+                    Continue Story
+                </button>
+            </form>
+
+        {% endif %}
+
+    </div>
+
+    <!-- STORY ACTIONS -->
+
+    <div class="story-actions">
+
+        <a href="{% url 'story_list' %}" class="back-link">
+            ← Back to My Stories
+        </a>
+
+        <form
+            method="POST"
+            action="{% url 'delete_story' story.id %}"
+            onsubmit="return confirm('Are you sure you want to permanently delete this story?');"
+        >
+            {% csrf_token %}
+
+            <button type="submit" class="delete-button">
+                Delete Story
+            </button>
+        </form>
+
+    </div>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const sceneContainer = document.getElementById("scene-container");
+    const storyStatus = document.getElementById("story-status");
+
+    if (!sceneContainer) {
+        return;
+    }
+
+    sceneContainer.addEventListener("submit", async function (event) {
+        const form = event.target.closest(".choice-form");
+
+        if (!form) {
+            return;
+        }
+
+        event.preventDefault();
+
+        const buttons = sceneContainer.querySelectorAll(".choice");
+        const clickedButton = form.querySelector(".choice");
+        const csrfInput = form.querySelector(
+            'input[name="csrfmiddlewaretoken"]'
+        );
+
+        const csrfToken = csrfInput ? csrfInput.value : "";
+
+        const loadingMessage = document.createElement("p");
+        loadingMessage.className = "choice-loading";
+        loadingMessage.textContent = "Generating the next scene...";
+
+        const oldError = sceneContainer.querySelector(".choice-error");
+        if (oldError) {
+            oldError.remove();
+        }
+
+        buttons.forEach(function (button) {
+            button.disabled = true;
+        });
+
+        if (clickedButton) {
+            clickedButton.textContent = "Generating next scene...";
+        }
+
+        form.parentElement.appendChild(loadingMessage);
+
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest",
+                    "Accept": "application/json"
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.error || "Something went wrong."
+                );
+            }
+
+            const currentScene = form.closest(".scene");
+
+            if (!currentScene) {
+                throw new Error("Could not find the current scene.");
+            }
+
+            // Remove the old choice buttons and heading.
+            const oldHeading = currentScene.querySelector(
+                ".choices-heading"
+            );
+
+            if (oldHeading) {
+                oldHeading.remove();
+            }
+
+            currentScene.querySelectorAll(".choice-form").forEach(
+                function (oldForm) {
+                    oldForm.remove();
+                }
+            );
+
+            loadingMessage.remove();
+
+            // Display the decision the player made.
+            const selectedChoice = document.createElement("div");
+            selectedChoice.className = "selected-choice";
+
+            const decisionTitle = document.createElement("strong");
+            decisionTitle.textContent =
+                sceneContainer.dataset.characterName + "'s decision:";
+
+            const decisionText = document.createElement("p");
+            decisionText.textContent = data.selected_choice;
+
+            selectedChoice.appendChild(decisionTitle);
+            selectedChoice.appendChild(decisionText);
+            currentScene.appendChild(selectedChoice);
+
+            // Create the next scene heading.
+            const sceneLabel = document.createElement("p");
+            sceneLabel.className = "scene-number";
+            sceneLabel.textContent = "SCENE " + data.scene_number;
+
+            // Create the next scene.
+            const newScene = document.createElement("div");
+            newScene.className = "scene";
+
+            const narrative = document.createElement("div");
+            narrative.className = "scene-narrative";
+            narrative.textContent = data.narrative;
+            narrative.style.whiteSpace = "pre-line";
+
+            newScene.appendChild(narrative);
+
+            // Add the next set of choices.
+            const choicesHeading = document.createElement("h2");
+            choicesHeading.className = "choices-heading";
+            choicesHeading.textContent =
+                "What will " +
+                sceneContainer.dataset.characterName +
+                " do?";
+
+            newScene.appendChild(choicesHeading);
+
+            const urlTemplate =
+                sceneContainer.dataset.choiceUrlTemplate;
+
+            data.choices.forEach(function (choice, index) {
+                const choiceForm = document.createElement("form");
+                choiceForm.method = "POST";
+                choiceForm.action = urlTemplate.replace(
+                    "999999",
+                    String(data.scene_id)
+                );
+                choiceForm.className = "choice-form";
+
+                const csrfField = document.createElement("input");
+                csrfField.type = "hidden";
+                csrfField.name = "csrfmiddlewaretoken";
+                csrfField.value = csrfToken;
+
+                const choiceField = document.createElement("input");
+                choiceField.type = "hidden";
+                choiceField.name = "choice";
+                choiceField.value = choice;
+
+                const choiceButton = document.createElement("button");
+                choiceButton.type = "submit";
+                choiceButton.className = "choice";
+
+                const choiceNumber = document.createElement("span");
+                choiceNumber.className = "choice-number";
+                choiceNumber.textContent = (index + 1) + ".";
+
+                choiceButton.appendChild(choiceNumber);
+                choiceButton.appendChild(
+                    document.createTextNode(" " + choice)
+                );
+
+                choiceForm.appendChild(csrfField);
+                choiceForm.appendChild(choiceField);
+                choiceForm.appendChild(choiceButton);
+
+                newScene.appendChild(choiceForm);
+            });
+
+            // Add the new scene to the page.
+            sceneContainer.appendChild(sceneLabel);
+            sceneContainer.appendChild(newScene);
+
+            // Update the chapter counter.
+            storyStatus.textContent =
+                "Chapter " + data.scene_number + " · In Progress";
+
+            // Scroll smoothly to the new scene.
+            newScene.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        } catch (error) {
+            console.error("Story choice error:", error);
+
+            loadingMessage.remove();
+
+            const errorMessage = document.createElement("p");
+            errorMessage.className = "choice-error";
+            errorMessage.textContent = error.message;
+
+            form.parentElement.appendChild(errorMessage);
+
+            buttons.forEach(function (button) {
+                button.disabled = false;
+            });
+
+            if (clickedButton) {
+                clickedButton.textContent = "Try again";
+            }
+        }
+    });
+});
+</script>
+
+</body>
+</html>

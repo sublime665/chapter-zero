@@ -1,0 +1,69 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Stories — Chapter Zero</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { background:#111; color:#F1EBDD; font-family:'DM Sans',sans-serif; }
+        .library { max-width:900px; margin:80px auto; padding:20px; }
+        .library h1 { font-family:'Playfair Display',serif; font-size:52px; font-weight:400; }
+        .story-card { background:#191919; border:1px solid #333; padding:25px; margin:20px 0; }
+        .story-card h2 { font-family:'Playfair Display',serif; font-weight:400; }
+        .story-card p { color:#BDB4A4; }
+        .story-card a { color:#F1EBDD; text-decoration:none; }
+        .new-story { display:inline-block; margin:20px 0; padding:14px 20px; background:#F1EBDD; color:#111; text-decoration:none; }
+        .empty { margin-top:35px; padding:40px; border:1px solid #333; text-align:center; }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">CHAPTER ZERO<span>.</span></a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/stories/" class="active">My Stories</a>
+        <a href="/accounts/logout/">Sign out</a>
+    </nav>
+</header>
+
+<main class="library">
+
+    <p class="eyebrow">YOUR COLLECTION</p>
+    <h1>My Stories.</h1>
+    <p>Your adventures, all in one place.</p>
+
+    <a href="{% url 'create_story' %}" class="new-story">+ Create a new story</a>
+
+    {% if stories %}
+        {% for story in stories %}
+            <div class="story-card">
+                <h2>
+                    <a href="{% url 'story_detail' story.id %}">
+                        {{ story.title }}
+                    </a>
+                </h2>
+
+                <p>{{ story.get_genre_display }} · {{ story.tone }}</p>
+                <p>Featuring {{ story.character_name }}</p>
+                <p>Scene {{ story.current_scene }}</p>
+                <p>Status: {{ story.get_status_display }}</p>
+                <a href="{% url 'story_detail' story.id %}">Open story →</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">
+            <h2>Your next adventure awaits.</h2>
+            <p>You haven't created any stories yet.</p>
+            <a href="{% url 'create_story' %}">Begin your first story →</a>
+        </div>
+    {% endif %}
+
+</main>
+
+</body>
+</html>

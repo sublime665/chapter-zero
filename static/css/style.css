@@ -1,0 +1,411 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111111;
+    color: #F1EBDD;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.navbar {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #BDB4A4;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 38px;
+}
+
+.navbar nav a,
+.login-link {
+    font-size: 13px;
+    color: #99948B;
+    transition: color 0.2s;
+}
+
+.navbar nav a:hover,
+.navbar nav .active,
+.login-link:hover {
+    color: #F1EBDD;
+}
+
+.container {
+    width: 84%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.hero {
+    padding: 125px 0 115px;
+    max-width: 680px;
+}
+
+.eyebrow {
+    color: #A69D8F;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 78px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-top: 28px;
+}
+
+.hero h1 em {
+    color: #BDB4A4;
+    font-weight: 400;
+}
+
+.hero-description {
+    color: #A7A199;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 440px;
+    margin-top: 25px;
+}
+
+.primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 35px;
+    padding: 16px 24px;
+    background: #E9E0D0;
+    color: #171717;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.primary-button:hover {
+    background: #FFFFFF;
+}
+
+.primary-button span {
+    font-size: 20px;
+}
+
+.library-section {
+    padding: 35px 0 100px;
+    border-top: 1px solid #292929;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    margin-top: 12px;
+}
+
+.view-all {
+    color: #A69D8F;
+    font-size: 12px;
+}
+
+.empty-library {
+    margin-top: 30px;
+    padding: 55px 20px;
+    text-align: center;
+    border: 1px solid #303030;
+    background: #171717;
+}
+
+.empty-icon {
+    color: #BDB4A4;
+    font-size: 28px;
+}
+
+.empty-library h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 400;
+    margin-top: 18px;
+}
+
+.empty-library p {
+    color: #96918A;
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #E9E0D0;
+}
+
+footer {
+    border-top: 1px solid #292929;
+    padding: 25px 0;
+    display: flex;
+    justify-content: space-between;
+    color: #77736D;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .navbar nav a,
+    .login-link {
+        font-size: 11px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .hero {
+        padding: 90px 0;
+    }
+
+    .section-heading {
+        align-items: start;
+        gap: 15px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.auth-container > .logo {
+    margin-bottom: 40px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    background: #191919;
+    border: 1px solid #333;
+}
+
+.auth-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    font-weight: 400;
+    margin-top: 18px;
+}
+
+.auth-description {
+    color: #99948B;
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-card label {
+    font-size: 12px;
+    color: #BDB4A4;
+    margin-top: 10px;
+}
+
+.auth-card input {
+    background: #111;
+    border: 1px solid #393939;
+    padding: 14px;
+    color: #F1EBDD;
+    font: inherit;
+    outline: none;
+}
+
+.auth-card input:focus {
+    border-color: #BDB4A4;
+}
+
+.auth-card button {
+    width: 100%;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    margin-top: 20px;
+    font: inherit;
+}
+
+.auth-footer {
+    color: #99948B;
+    font-size: 12px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.auth-footer a {
+    color: #F1EBDD;
+    text-decoration: underline;
+}
+
+.error-message {
+    color: #E8A09A;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+
+/* STORY CREATION PAGE */
+
+.creation-header {
+    padding: 90px 0 45px;
+    max-width: 650px;
+}
+
+.creation-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 68px);
+    font-weight: 400;
+    line-height: 1.12;
+    margin: 18px 0;
+}
+
+.creation-header h1 em {
+    color: #BDB4A4;
+}
+
+.creation-card {
+    max-width: 760px;
+    background: #191919;
+    border: 1px solid #333;
+    padding: 45px;
+    margin-bottom: 80px;
+}
+
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+    margin: 5px 0 20px;
+}
+
+.form-section label {
+    color: #F1EBDD;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.form-section input,
+.form-section select,
+.form-section textarea {
+    width: 100%;
+    background: #111;
+    color: #F1EBDD;
+    border: 1px solid #444;
+    padding: 14px 15px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    border-radius: 2px;
+    outline: none;
+}
+
+.form-section input:focus,
+.form-section select:focus,
+.form-section textarea:focus {
+    border-color: #BDB4A4;
+}
+
+.form-section textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-section input::placeholder,
+.form-section textarea::placeholder {
+    color: #777;
+}
+
+.form-divider {
+    height: 1px;
+    background: #383838;
+    margin: 40px 0;
+}
+
+.form-submit {
+    margin-top: 40px;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.form-submit span {
+    margin-left: 12px;
+}
+
+@media (max-width: 600px) {
+    .creation-card {
+        padding: 25px 20px;
+    }
+
+    .creation-header {
+        padding-top: 55px;
+    }
+}
