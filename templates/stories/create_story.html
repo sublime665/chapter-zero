@@ -37,7 +37,7 @@
 
     <section class="creation-card">
 
-        <form method="POST">
+        <form method="POST" id="create-story-form">
             {% csrf_token %}
 
             <div class="form-section">
@@ -146,7 +146,11 @@
                 ></textarea>
             </div>
 
-            <button type="submit" class="primary-button form-submit">
+            <button
+                type="submit"
+                class="primary-button form-submit"
+                id="create-story-button"
+            >
                 Create Story <span>→</span>
             </button>
 
@@ -160,6 +164,27 @@
     </footer>
 
 </main>
+
+<script>
+    const form = document.getElementById("create-story-form");
+    const button = document.getElementById("create-story-button");
+
+    form.addEventListener("submit", function (event) {
+
+        if (form.dataset.submitted === "true") {
+            event.preventDefault();
+            return;
+        }
+
+        form.dataset.submitted = "true";
+
+        button.disabled = true;
+        button.innerHTML = "Creating your story...";
+        button.style.opacity = "0.6";
+        button.style.cursor = "wait";
+
+    });
+</script>
 
 </body>
 </html>
